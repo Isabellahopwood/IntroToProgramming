@@ -1,4 +1,13 @@
+package view;
 import java.util.Scanner;
+
+import model.Bottoms;
+import model.ClothingItem;
+import model.Dress;
+import model.Jacket;
+import model.Shoes;
+import model.Top;
+import model.Wardrobe;
 public class StyleMe {
     public static void displayWelcome() { // method displays welcome message
 
@@ -107,8 +116,8 @@ public static int readNumber (Scanner scanner, int min, int max) {
 
       int response = readNumber(scanner, 1, 5);
 
-      String category = ""; // ?
-      String[] types = tops; // ?
+      String category;
+      String[] types;
     
    if(response == 1) {
     category = "Top";
@@ -126,7 +135,7 @@ public static int readNumber (Scanner scanner, int min, int max) {
     category = "Dresses";
     types = dresses;
    }
-   else if (response == 5) {
+   else {
     category = "Jackets";
     types = jackets;
    }

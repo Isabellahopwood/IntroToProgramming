@@ -1,3 +1,4 @@
+package model;
 public class ClothingItem {
     private String category; //private so other classes can't change them directly 
     private String itemType;

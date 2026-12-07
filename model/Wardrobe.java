@@ -1,3 +1,4 @@
+package model;
 public class Wardrobe { //stores the items
     private ClothingItem[] items = new ClothingItem[50]; //up to 50 items
     private int itemCount = 0; //how many items are really in the wardrobe

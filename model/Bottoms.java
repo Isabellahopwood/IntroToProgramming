@@ -1,15 +1,18 @@
-public class Top extends ClothingItem {
+package model;
+public class Bottoms extends ClothingItem {
     
- public Top(String itemType, String colour) {
-        super("Top", itemType, colour);
+ public Bottoms(String itemType, String colour) {
+        super("Bottoms", itemType, colour);
     }
     @Override 
         public int getFormality() {
             switch (getItemType()) {
-                case "Blouse":
+                case "Trousers":
                     return 2;
                 default:
                         return 1;
             }
         }
+    
 }
+

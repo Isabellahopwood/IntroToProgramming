@@ -1,3 +1,4 @@
+package model;
 public class Jacket extends ClothingItem {
     
  public Jacket(String itemType, String colour) {
