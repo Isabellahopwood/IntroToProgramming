@@ -116,14 +116,14 @@ public class StyleMe {
    else if(category.equals("Bottoms")) {
     newItem = new Bottoms(selectedType, selectedColour);
    }
-   else if(category.equals("Tops")) {
-    newItem = new Tops(category, selectedType, selectedColour);
+   else if(category.equals("Top")) {
+    newItem = new Top(selectedType, selectedColour);
    }
    else if(category.equals("Dresses")){
-      newItem = new Dresses(category, selectedType, selectedColour);
+      newItem = new Dress(selectedType, selectedColour);
    }
     else if(category.equals("Jackets")){
-      newItem = new Jackets(category, selectedType, selectedColour);
+      newItem = new Jacket(selectedType, selectedColour);
    }
    else {
     newItem = new ClothingItem(category, selectedType, selectedColour);
@@ -137,6 +137,7 @@ else {
     System.out.println("Your wardrobe is full. ");
 }
     }
+    
   
 else if (option == 2) 
     {
