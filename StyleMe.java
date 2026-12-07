@@ -109,7 +109,26 @@ public class StyleMe {
    String selectedType = chooseType( scanner , types); //gets the users item choice
    String selectedColour = chooseColour(scanner , colours); //gets users colour choice
 
-   ClothingItem newItem = new ClothingItem(category, selectedType, selectedColour); //creates a new clothing item in wardrobe
+   ClothingItem newItem;
+   if (category.equals("Shoes")) {
+    newItem = new Shoes(selectedType, selectedColour);
+   }
+   else if(category.equals("Bottoms")) {
+    newItem = new Bottoms(selectedType, selectedColour);
+   }
+   else if(category.equals("Tops")) {
+    newItem = new Tops(category, selectedType, selectedColour);
+   }
+   else if(category.equals("Dresses")){
+      newItem = new Dresses(category, selectedType, selectedColour);
+   }
+    else if(category.equals("Jackets")){
+      newItem = new Jackets(category, selectedType, selectedColour);
+   }
+   else {
+    newItem = new ClothingItem(category, selectedType, selectedColour);
+   }
+
    if(wardrobe.addItem(newItem)) { //adds the item
 
    System.out.println(selectedColour + " " + selectedType + " added to wardrobe.");
