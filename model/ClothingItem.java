@@ -11,7 +11,7 @@ public class ClothingItem {
         this.colour = colour;
     }
         public String getCategory() { //how other classes read the private fields
-            return category; //getters
+            return category;                               
         }
         public String getItemType() {
             return itemType;
