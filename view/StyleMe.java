@@ -26,8 +26,8 @@ public class StyleMe {
         System.out.println("Option 1: Add a clothing item to your wardrobe\nOption 2: View your wardrobe\nOption 3: Remove an item from your wardrobe\nOption 4: Choose an occasion\nOption 5: Exit");
     }
 
-    //Prints a numbered list of colours, allowing the user to pick one
-    //Returns the chosen colour 
+    //loops through list of colours and prints, allowing the user to pick one
+    //returns the chosen colour 
     public static String chooseColour(Scanner scanner, String[] colours) 
     { 
         System.out.println("Please select a colour");
@@ -42,16 +42,16 @@ public class StyleMe {
     }
 
 
-    //Prints a numbered list of clothing types
-    //Returns the chosen clothing type
+    // prints a numbered list of clothing types
+    // returns the chosen clothing type
     public static String chooseType(Scanner scanner, String[] types) { 
-        System.out.println("Please select a type"); //parameters allow the method to receive Strings
+        System.out.println("Please select a type"); 
         for (int i = 0; i < types.length; i++) { 
             System.out.println((i + 1) + ": " + types[i]);
         }
         int typeChoice = readValidNumber(scanner, 1, types.length);
 
-        return types[typeChoice - 1]; //The menu starts at 1, aray starts at 0 
+        return types[typeChoice - 1]; 
     }
 
 // Checks the user input is a whole number, to avoid the program crashing
@@ -72,7 +72,7 @@ public static int readValidNumber (Scanner scanner, int min, int max) {
         }
       }
       else {
-        System.out.println("That isn't a number. please enter a number between " + min + " and " + max);
+        System.out.println("That isn't a number, please enter a number between " + min + " and " + max);
       }
       scanner.nextLine();
     }
@@ -95,7 +95,7 @@ public static int readValidNumber (Scanner scanner, int min, int max) {
 
         displayWelcome(); 
 
-        //Arrays of clothing types and colours 
+        //Arrays which determine the types of clothing and colours 
          String [] tops = {"T-Shirt" , "Crop Top" , "Blouse"}; 
          String [] bottoms = {"Trousers" , "Jeans" , "Shorts"}; 
          String [] colours = {"Black", "White", "Pink", "Yellow", "Brown", "Red"};
@@ -104,7 +104,7 @@ public static int readValidNumber (Scanner scanner, int min, int max) {
          String [] jackets = {"Puffer Coat", "Trench Coat", "Leather Jacket"};
 
        
-        boolean running = true; //controls the menu loop
+        boolean running = true; 
          while(running) { //continues to display the menu until the user exits the program 
          displayMenu(); 
 
@@ -121,6 +121,7 @@ public static int readValidNumber (Scanner scanner, int min, int max) {
 
       String category;
       String[] types;
+      
     //Selects the category and the list of item types based on the users choice
    if(response == 1) {
     category = "Top";
@@ -147,8 +148,8 @@ public static int readValidNumber (Scanner scanner, int min, int max) {
    String selectedColour = chooseColour(scanner , colours); //gets users colour choice
 
    ClothingItem newItem;
-   //Creates a new ClothingItem based on the users choice
-   //Adds the item to wardrobe
+   
+   //Creates a new ClothingItem based on the users choice and adds to wardrobe 
    if (category.equals("Shoes")) {
     newItem = new Shoes(selectedType, selectedColour);
    }
@@ -164,7 +165,7 @@ public static int readValidNumber (Scanner scanner, int min, int max) {
     else {
       newItem = new Jacket(selectedType, selectedColour);
    }
-
+    
    if(wardrobe.addItem(newItem)) { 
 
    System.out.println(selectedColour + " " + selectedType + " added to wardrobe.");
@@ -208,8 +209,7 @@ else {
 }
  //Allows user to choose from the different occasions 
  //Sets the min and max formality for each occasion 
- //Asks the wardrobe for a suitable item based on formality  
- 
+ // 1 = casual, 2 = smart casual, 3 = dressy
 else if (option == 4) {
     System.out.println("Please choose from the following occasions:\nOption 1: Casual Day\nOption 2: University\nOption 3: Night out\nOption 4: Work");
     int occasion = readValidNumber(scanner, 1, 4);
@@ -231,10 +231,13 @@ else if (option == 4) {
     }
     System.out.println("Here is your suggested outfit:");
 
+    //Asks the wardrobe for a suitable item based on formality  
+    //checks for a suitable dress first as it is a full outfit on its own
+    //Prints the dress if found and skips the top and bottoms
     if (wardrobe.suggestItem("Dresses", minFormality, maxFormality) == false) {
-        //checks for a suitable dress for the occasion 
-        //Prints the dress if found and skips the top and bottoms
-        //If dress returns false, it will print top and bottoms 
+        
+    
+        //If no suitable dress found it will print top and bottoms 
         suggestSuitability(wardrobe, "Top", minFormality, maxFormality);
         suggestSuitability(wardrobe, "Bottoms", minFormality, maxFormality);
     }

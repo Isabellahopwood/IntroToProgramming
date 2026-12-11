@@ -6,7 +6,7 @@ public class ClothingItem {
     private String itemType;
     private String colour;
 
-    public ClothingItem(String category, String itemType, String colour) { //every clothing item has a category, clothing type & colour
+    public ClothingItem(String category, String itemType, String colour) { 
         
         this.category = category;   
         this.itemType = itemType; 
@@ -21,6 +21,7 @@ public class ClothingItem {
         public String getColour() {
             return colour;
         }
+        //returns a default 1 as casual & each subclass overrides with its own formality rules
         public int getFormality() {
             return 1;
         }

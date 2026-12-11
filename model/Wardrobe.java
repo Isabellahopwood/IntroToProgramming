@@ -5,8 +5,7 @@ public class Wardrobe {
     private ClothingItem[] items = new ClothingItem[50]; 
     private int itemAmount = 0; 
 
-    //Adds item into wardrobe if the wardrobe has less than 50 items in it
-    //rejects item if there are already 50 items in wardrobe 
+    //Adds/rejects item into wardrobe depending on whether the wardrobe has less than 50 items or is full
     public boolean addItem(ClothingItem item) {
         if (itemAmount >= items.length) { 
             return false; 
@@ -21,7 +20,7 @@ public class Wardrobe {
     public boolean removeItem(int number) {
         if (number < 1 || number > itemAmount) { 
             return false;
-        } //move every later item one place to the left to close the gap
+        } //moves every later item one place to the left to close the gap
         for(int i = number - 1; i < itemAmount - 1; i++) {
             items[i] = items[i + 1];
         }
@@ -38,7 +37,7 @@ public class Wardrobe {
     }
        
         //checks for item which fits the formality range in the correct category 
-        //loops through items in wardrobe and prints item if found 
+        //loops through items in wardrobe and prints first item found that matches
         //if no matches are found it returns false and prints nothing 
         public boolean suggestItem(String category, int minFormality, int maxFormality) {
             for(int i = 0; i < itemAmount; i++) {
