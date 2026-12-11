@@ -6,10 +6,10 @@ public class Bottoms extends ClothingItem {
     }
     @Override 
         public int getFormality() {
-            switch (getItemType()) {
-                case "Trousers":
+            if(getItemType().equals("Trousers")) {
                     return 2;
-                default:
+            }
+            else {
                         return 1;
             }
         }

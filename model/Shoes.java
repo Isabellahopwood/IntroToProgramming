@@ -6,12 +6,13 @@ public class Shoes extends ClothingItem {
 
         @Override 
         public int getFormality() {
-            switch (getItemType()) {
-                case "Heels":
-                    return 3;
-                case "Boots":
+            if(getItemType().equals("Heels")) {
+                    return 3; 
+            }
+            else if(getItemType().equals("Boots")) {
                     return 2;
-                default:
+            }
+            else {
                         return 1;
             }
         }

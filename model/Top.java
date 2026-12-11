@@ -6,11 +6,11 @@ public class Top extends ClothingItem {
     }
     @Override 
         public int getFormality() {
-            switch (getItemType()) {
-                case "Blouse":
+            if(getItemType().equals("Blouse")) {
                     return 2;
-                default:
-                        return 1;
+                }
+                 else {
+                     return 1;
             }
         }
 }

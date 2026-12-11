@@ -6,12 +6,12 @@ public class Dress extends ClothingItem {
     }
     @Override 
         public int getFormality() {
-            switch (getItemType()) {
-                case "Mini Dress":
+            if (getItemType().equals("Mini Dress")) {
                     return 3;
-                default:
+            }
+                else {
                         return 2;
             }
         }
     
-}
+    }

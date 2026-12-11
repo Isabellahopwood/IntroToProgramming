@@ -6,12 +6,11 @@ public class Jacket extends ClothingItem {
     }
     @Override 
         public int getFormality() {
-            switch (getItemType()) {
-                case "Leather Jacket":
-                case"Trench Coat":
-                    return 2;
-                default:
-                        return 1;
+            if(getItemType().equals("Leather Jacket") || getItemType().equals("Trench Coat")) {
+                    return 2; 
+            }
+            else {
+                   return 1;
             }
         }
     
